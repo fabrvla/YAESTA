@@ -1,0 +1,179 @@
+<div class="detalle">
+  <header class="cabecera">
+    <a routerLink="/" class="volver">← Volver a negocios</a>
+  </header>
+
+  @if (cargando()) {
+    <p class="mensaje" role="status">Cargando negocio…</p>
+  } @else if (error()) {
+    <section class="mensaje" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="cargar()">Volver a intentar</button>
+    </section>
+  } @else {
+    @if (negocio(); as negocio) {
+      @if(auth.usuario()?.rol==='NEGOCIO'){<p><strong>Vista previa del cliente</strong> · <a routerLink="/tablero" [queryParams]="{sede:negocio.id}">Volver al tablero</a></p>}
+      <app-vista-cabecera
+        [titulo]="negocio.nombre"
+        [etiqueta]="negocio.categoria"
+        [descripcion]="
+          (negocio.direccion || '') + ' · ' + negocio.distrito + (negocio.contacto ? ' · ' + negocio.contacto : '')
+        "
+        [imagen]="negocio.foto" [foto]="fotoCategoria(negocio.categoria)"
+      />
+
+      <div class="distribucion">
+        <section class="servicios" aria-labelledby="titulo-servicios">
+          <div class="titulo">
+            <h2 id="titulo-servicios">{{ tituloServicios(negocio.categoria) }}</h2>
+            <span>{{ resultado()?.totalElementos }} disponibles</span>
+          </div>
+
+          <div class="lista">
+            @for (servicio of resultado()?.contenido ?? []; track servicio.id) {
+              <label class="servicio" [class.elegido]="seleccionado()?.id === servicio.id">
+                <div class="informacion">
+                  <h3>{{ servicio.nombre }}</h3>
+                  <p>{{ servicio.duracionMinutos }} min de atención estimada</p>
+
+                  @if (servicio.diasRecordatorio; as dias) {
+                    <small> Visita sugerida cada {{ dias }} días </small>
+                  }
+                </div>
+
+                <div class="precio">
+                  <strong>
+                    {{ servicio.precio | currency: 'PEN' : 'S/ ' : '1.2-2' }}
+                  </strong>
+
+                  <input
+                    type="radio"
+                    name="servicio"
+                    [value]="servicio.id"
+                    [checked]="seleccionado()?.id === servicio.id"
+                    (change)="elegir(servicio)"
+                  />
+                </div>
+              </label>
+            } @empty {
+              <p class="mensaje">Este negocio todavía no tiene servicios disponibles.</p>
+            }
+          </div>
+
+          @if (resultado(); as pagina) {
+            @if (pagina.totalPaginas > 1) {
+              <nav class="paginacion" aria-label="Páginas de servicios">
+                <button
+                  type="button"
+                  [disabled]="pagina.pagina === 0 || cambiandoPagina()"
+                  (click)="cambiarPagina(pagina.pagina - 1)"
+                >
+                  Anterior
+                </button>
+
+                <span> {{ pagina.pagina + 1 }} de {{ pagina.totalPaginas }} </span>
+
+                <button
+                  type="button"
+                  [disabled]="pagina.pagina + 1 >= pagina.totalPaginas || cambiandoPagina()"
+                  (click)="cambiarPagina(pagina.pagina + 1)"
+                >
+                  Siguiente
+                </button>
+              </nav>
+            }
+          }
+
+          @if (errorPagina()) {
+            <p role="alert">{{ errorPagina() }}</p>
+          }
+        </section>
+
+        <aside class="resumen">
+          <span class="etiqueta">TU ELECCIÓN</span>
+          <h2>Tu servicio</h2>
+
+          @if (seleccionado(); as servicio) {
+            <h3>{{ servicio.nombre }}</h3>
+
+            <div class="fila">
+              <span>Duración estimada</span>
+              <strong>{{ servicio.duracionMinutos }} min</strong>
+            </div>
+
+            <div class="fila">
+              <span>Precio</span>
+              <strong>
+                {{ servicio.precio | currency: 'PEN' : 'S/ ' : '1.2-2' }}
+              </strong>
+            </div>
+          } @else {
+            <p>Selecciona un servicio para ver su resumen.</p>
+          }
+
+          <nav class="acciones-ficha" aria-label="Modalidad de atención">
+            <button type="button" (click)="reserva.focus()">Reservar para otro día</button>
+            <button type="button" (click)="cola.focus()">{{ agenda.enHorarioCola() && negocio.aceptaTurnos ? 'Entrar a la cola de hoy' : 'Consultar cola de hoy' }}</button>
+          </nav>
+          <div #reserva id="reserva" tabindex="-1">
+          <app-agenda-local #agenda [local]="negocio.id" [servicio]="seleccionado()?.id"
+            [fechaInicial]="fechaInicial" [horaInicial]="horaInicial" [volver]="retorno('reserva')"
+            (preferencia)="cambiarFechaHora($event)">
+          <section #cola id="cola" tabindex="-1" class="seccion-cola">
+          <h2>Cola de hoy</h2>
+          <p class="aclaracion">
+            La duración del servicio es distinta del tiempo de espera en la cola.
+          </p>
+          @if (turnoCreado(); as turno) {
+            <div class="confirmacion" role="status">
+              <strong>Tu turno ya está registrado</strong>
+              <p><a routerLink="/turnos">Ver mis turnos →</a></p>
+              <p>{{ turno.servicio }} · Turno #{{ turno.id }}</p>
+
+              @if (turno.posicion !== null) {
+                <p>Posición en la cola: {{ turno.posicion }}</p>
+              }
+
+              @if (turno.esperaEstimadaMinutos !== null) {
+                <p>Espera estimada: {{ turno.esperaEstimadaMinutos }} min</p>
+              } @else {
+                <p>Tiempo de espera por actualizar.</p>
+              }
+            </div>
+          } @else if (!agenda.horario() || !agenda.enHorarioCola() || !negocio.aceptaTurnos) {
+            <p role="status">{{ !agenda.horario() ? 'El horario de la cola aún no está disponible.' : 'La cola de hoy está cerrada.' }}</p>
+            @if(agenda.horario(); as h){<p>Horario de la sede: {{h.apertura.slice(0,5)}} a {{h.cierre.slice(0,5)}} (hora de Perú).</p>}
+            <button type="button" (click)="reserva.focus()">Reservar para otro día</button>
+          } @else if (!auth.usuario()) {
+            <a
+              class="boton-turno"
+              routerLink="/login"
+              [queryParams]="{ volver: retorno('cola') }"
+            >
+              Iniciar sesión para entrar a la cola
+            </a>
+          } @else if (auth.usuario()?.rol === 'CLIENTE') {
+            <button
+              class="boton-turno"
+              type="button"
+              [disabled]="!seleccionado() || solicitando()"
+              (click)="sacarTurno()"
+            >
+              {{ solicitando() ? 'Registrando…' : 'Entrar a la cola ahora →' }}
+            </button>
+          } @else {
+            <p>Para sacar turno necesitas una cuenta de cliente.</p>
+          }
+
+          @if (errorTurno()) {
+            <p class="error-turno" role="alert">{{ errorTurno() }}</p>
+          }
+          </section>
+          </app-agenda-local>
+          </div>
+        </aside>
+      </div>
+      <app-canal [negocioId]="negocio.id" />
+    }
+  }
+</div>

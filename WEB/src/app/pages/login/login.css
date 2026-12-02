@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  color: #22221f;
+  font-family: inherit;
+}
+
+.acceso {
+  width: min(480px, 100%);
+  margin: 60px auto;
+  padding-inline: 20px;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #725333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.tarjeta {
+  padding: 38px;
+  border: 1px solid #e8dccb;
+  border-radius: 28px;
+  background: #fffdf9;
+  box-shadow: 0 20px 60px #6040170a;
+}
+
+.marca {
+  color: #22221f;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.marca span {
+  color: #a54f35;
+}
+
+.etiqueta {
+  margin-top: 32px;
+  color: #99513a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+h1 {
+  margin: 14px 0;
+  font-size: 34px;
+  letter-spacing: -1.2px;
+}
+
+.descripcion {
+  margin-bottom: 28px;
+  color: #71695f;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d9cebf;
+  border-radius: 12px;
+  background: #faf7f3;
+  color: #22221f;
+  font: inherit;
+}
+
+button {
+  margin-top: 18px;
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #a54f35;
+  color: #33220b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #a54f35;
+  outline-offset: 3px;
+}
+
+.error {
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff0ec;
+  color: #9b3422;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pie {
+  margin: 26px 0 0;
+  color: #71695f;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .acceso {
+    margin-block: 30px;
+  }
+
+  .tarjeta {
+    padding: 28px;
+  }
+}
+
+.portal-propietario .presentacion-portal{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;display:grid;align-content:end;min-height:430px;color:white;background:#334a40}
+.presentacion-portal img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.presentacion-portal::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#182a2520,#172e26f5)}
+.presentacion-portal div{padding:clamp(24px,4vw,50px)}.presentacion-portal h2{color:white;font-size:clamp(26px,3vw,40px);line-height:1.1;margin:.5em 0}.presentacion-portal li{margin:.5em 0}
+@media(max-width:720px){.portal-propietario .presentacion-portal{min-height:145px}.presentacion-portal ul{display:none}.presentacion-portal div{padding:16px}}
+main.portal-propietario{width:min(1160px,100%);margin-inline:auto}
+main.portal-propietario .presentacion-portal h2,main.portal-propietario .presentacion-portal p{color:#fff}

@@ -1,0 +1,42 @@
+@import '../login/login.css';
+
+small {
+  color: #71695f;
+  font-size: 12px;
+}
+
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  color: #71695f;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.opcion input {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: #a54f35;
+}
+
+.boton {
+  display: block;
+  padding: 16px;
+  border-radius: 12px;
+  background: #a54f35;
+  color: #33220b;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pie a {
+  color: #99513a;
+}
+
+.alta-negocio fieldset{display:grid;gap:6px;border:1px solid #dfd4c6;border-radius:14px;padding:16px;min-width:0}.alta-negocio legend,.paso{color:#83513a;font-weight:700}.alta-negocio select{width:100%;padding:13px;border:1px solid #d9cebf;border-radius:10px;background:white;font:inherit}.alta-negocio button.secundario{margin:0;background:transparent;color:#845039;padding:8px;text-align:left}

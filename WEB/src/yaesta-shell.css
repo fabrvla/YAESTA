@@ -1,0 +1,1609 @@
+/* ==========================================================================
+   YAESTÁ · Shell principal (cabecera, inicio, catálogo, pie)
+   Depende de los tokens definidos en styles.css
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+app-root {
+  display: block;
+  color: var(--texto);
+  font-family: var(--fuente);
+  line-height: 1.5;
+  --ancho: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --alto-cabecera: 76px;
+  --tierra: var(--naranja-fuerte);
+  --tinta: var(--carbon);
+  --muted: var(--texto-2);
+}
+app-root a {
+  color: inherit;
+}
+app-root button,
+app-root a,
+app-root input,
+app-root select {
+  -webkit-tap-highlight-color: transparent;
+}
+app-root button {
+  cursor: pointer;
+}
+app-root a:focus-visible,
+app-root button:focus-visible,
+app-root summary:focus-visible {
+  outline: 2px solid var(--naranja);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+app-root .saltar {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  background: var(--superficie);
+  color: var(--carbon);
+  padding: 12px 18px;
+  border-radius: var(--r-md);
+  box-shadow: var(--sombra-2);
+  z-index: 100;
+}
+app-root .saltar:focus {
+  top: 10px;
+}
+
+/* ---------- Cabecera (vidrio) ---------- */
+app-root .cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--vidrio-fuerte);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--linea);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  app-root .cabecera {
+    background: #fbfaf8;
+  }
+}
+app-root .cabecera-interior {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 14px var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: var(--alto-cabecera);
+}
+
+/* Logo */
+app-root .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: var(--r-md);
+}
+app-root .logo svg {
+  width: 50px;
+  height: 36px;
+  fill: none;
+  stroke: var(--naranja);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--medio) var(--ease);
+}
+app-root .logo:hover svg {
+  transform: rotate(-8deg);
+}
+app-root .logo > span {
+  display: flex;
+  flex-direction: column;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--carbon);
+}
+app-root .logo .lema {
+  display: block;
+  margin-top: 5px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--texto-3);
+}
+
+/* Ubicación */
+app-root .ubicacion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--texto-2);
+  background: rgba(27, 26, 25, 0.045);
+  border: 1px solid var(--linea);
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+}
+app-root .ubicacion > span {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--naranja);
+}
+
+/* Navegación principal */
+app-root .cabecera nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+  padding: 4px;
+  background: rgba(27, 26, 25, 0.045);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-pill);
+  flex-shrink: 0;
+}
+app-root .cabecera nav > a {
+  position: relative;
+  padding: 9px 16px;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--texto-2);
+  transition:
+    color var(--rapido) var(--ease),
+    background var(--rapido) var(--ease),
+    box-shadow var(--rapido) var(--ease),
+    transform var(--rapido) var(--ease);
+}
+app-root .cabecera nav > a:hover {
+  color: var(--carbon);
+  background: rgba(255, 255, 255, 0.85);
+}
+app-root .cabecera nav > a:active {
+  transform: scale(0.97);
+}
+app-root .cabecera nav > a.actual {
+  background: var(--carbon);
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(27, 26, 25, 0.55);
+}
+app-root .estrella {
+  color: var(--naranja);
+  font-size: 15px;
+  margin-left: 2px;
+}
+app-root .cabecera nav > a.actual .estrella {
+  color: #f4a46c;
+}
+
+/* Acciones de cuenta */
+app-root .cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+app-root .campana,
+app-root .cuenta {
+  position: relative;
+}
+app-root .campana summary,
+app-root .cuenta summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  list-style: none;
+  cursor: pointer;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra-1), var(--brillo);
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background var(--rapido) var(--ease),
+    border-color var(--rapido) var(--ease),
+    box-shadow var(--rapido) var(--ease),
+    transform var(--rapido) var(--ease);
+}
+app-root .campana summary {
+  padding: 10px 16px;
+  color: var(--texto-2);
+}
+app-root .campana summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--naranja);
+  box-shadow: 0 0 0 3px rgba(210, 96, 29, 0.18);
+}
+app-root .cuenta summary {
+  padding: 4px 14px 4px 4px;
+}
+app-root .campana summary::-webkit-details-marker,
+app-root .cuenta summary::-webkit-details-marker {
+  display: none;
+}
+app-root .campana summary:hover,
+app-root .cuenta summary:hover {
+  background: var(--superficie);
+  border-color: var(--linea-fuerte);
+  box-shadow: var(--sombra-2);
+}
+app-root .campana[open] summary,
+app-root .cuenta[open] summary {
+  background: var(--superficie);
+  border-color: var(--linea-fuerte);
+}
+app-root .avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--carbon);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+app-root .cuenta-nombre {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+app-root .cuenta-flecha {
+  color: var(--texto-3);
+  transition: transform var(--rapido) var(--ease);
+}
+app-root .cuenta[open] .cuenta-flecha {
+  transform: rotate(180deg);
+}
+
+/* Paneles desplegables (vidrio) */
+app-root .cuenta-opciones,
+app-root .ofertas {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sombra-3), var(--brillo);
+  padding: 8px;
+  transform-origin: top right;
+}
+app-root .cuenta[open] .cuenta-opciones,
+app-root .campana[open] .ofertas {
+  animation: yaesta-emerger 0.18s var(--ease);
+}
+app-root .cuenta-opciones {
+  width: 210px;
+}
+app-root .ofertas {
+  width: min(320px, calc(100vw - 32px));
+  max-height: 360px;
+  overflow: auto;
+}
+app-root .ofertas p {
+  margin: 0;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--texto-2);
+}
+app-root .ofertas a,
+app-root .ofertas small {
+  display: block;
+}
+app-root .ofertas a {
+  padding: 12px;
+  border-radius: var(--r-md);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: background var(--rapido) var(--ease);
+}
+app-root .ofertas a:hover {
+  background: var(--naranja-suave);
+}
+app-root .ofertas strong {
+  color: var(--naranja-fuerte);
+}
+app-root .ofertas small {
+  margin-top: 3px;
+  color: var(--texto-2);
+  font-size: 12px;
+}
+app-root .cuenta-opciones a,
+app-root .cuenta-opciones button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 11px 12px;
+  text-decoration: none;
+  border-radius: var(--r-md);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--carbon);
+  transition:
+    background var(--rapido) var(--ease),
+    padding var(--rapido) var(--ease);
+}
+app-root .cuenta-opciones a:hover,
+app-root .cuenta-opciones button:hover {
+  background: rgba(27, 26, 25, 0.06);
+  padding-left: 16px;
+}
+app-root .cuenta-opciones button {
+  margin-top: 4px;
+  border-top: 1px solid var(--linea);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  color: var(--naranja-fuerte);
+  font-weight: 600;
+}
+@keyframes yaesta-emerger {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ingresar */
+app-root .ingresar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border-radius: var(--r-pill);
+  background: var(--carbon);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background var(--rapido) var(--ease),
+    transform var(--rapido) var(--ease),
+    box-shadow var(--rapido) var(--ease);
+}
+app-root .ingresar:hover {
+  background: var(--naranja-fuerte);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -10px rgba(176, 74, 20, 0.7);
+}
+app-root .ingresar:active {
+  transform: scale(0.98);
+}
+app-root .ingresar span {
+  transition: transform var(--rapido) var(--ease);
+}
+app-root .ingresar:hover span {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Aviso promocional ---------- */
+app-root .alerta-promo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px var(--gutter);
+  background: var(--naranja-suave);
+  border-bottom: 1px solid var(--naranja-borde);
+  color: var(--carbon);
+  font-size: 13.5px;
+  text-align: center;
+}
+app-root .alerta-promo a {
+  font-weight: 700;
+  color: var(--naranja-fuerte);
+  text-underline-offset: 3px;
+}
+app-root .alerta-promo a:hover {
+  text-decoration: underline;
+}
+app-root .alerta-promo button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-2);
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    background var(--rapido) var(--ease),
+    color var(--rapido) var(--ease);
+}
+app-root .alerta-promo button:hover {
+  background: rgba(27, 26, 25, 0.08);
+  color: var(--carbon);
+}
+
+/* ---------- Contenedor de pantallas ---------- */
+app-root .ruta-activa {
+  padding-top: var(--s-5);
+  min-height: 75vh;
+}
+
+/* ---------- Inicio ---------- */
+app-root .inicio {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Hero */
+app-root .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(36px, 6vw, 72px) 0 clamp(32px, 4vw, 56px);
+}
+app-root .hero-texto {
+  min-width: 0;
+}
+app-root .antetitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 var(--s-4);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--naranja-fuerte);
+}
+app-root .antetitulo > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--naranja);
+  box-shadow: 0 0 0 4px rgba(210, 96, 29, 0.16);
+}
+app-root .hero h1 {
+  margin: 0 0 var(--s-4);
+  font-size: clamp(2.3rem, 4.6vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 750;
+  color: var(--carbon);
+  text-wrap: balance;
+}
+app-root .hero h1 em {
+  font-style: normal;
+  color: var(--naranja);
+}
+app-root .hero-descripcion {
+  max-width: 30rem;
+  margin: 0 0 var(--s-5);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--texto-2);
+}
+
+/* Buscador */
+app-root .buscador {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: var(--vidrio-fuerte);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-pill);
+  box-shadow: var(--sombra-2), var(--brillo);
+  transition:
+    border-color var(--rapido) var(--ease),
+    box-shadow var(--rapido) var(--ease);
+}
+app-root .buscador:focus-within {
+  border-color: var(--naranja);
+  box-shadow:
+    0 0 0 4px rgba(210, 96, 29, 0.16),
+    var(--sombra-2);
+}
+app-root .campo-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding-left: 16px;
+}
+app-root .campo-busqueda svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--texto-3);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+app-root .campo-busqueda input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--carbon);
+  font-size: 15px;
+}
+app-root .campo-busqueda input::placeholder {
+  color: var(--texto-3);
+}
+app-root .campo-distrito {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--linea);
+  color: var(--naranja);
+}
+app-root .campo-distrito select {
+  max-width: 140px;
+  padding: 8px 4px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--carbon);
+  font-size: 13px;
+  font-weight: 500;
+}
+app-root .buscador button,
+app-root .estado-catalogo button {
+  padding: 13px 24px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--carbon);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background var(--rapido) var(--ease),
+    transform var(--rapido) var(--ease),
+    box-shadow var(--rapido) var(--ease);
+}
+app-root .buscador button:hover,
+app-root .estado-catalogo button:hover {
+  background: var(--naranja-fuerte);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -10px rgba(176, 74, 20, 0.7);
+}
+app-root .buscador button:active,
+app-root .estado-catalogo button:active {
+  transform: scale(0.98);
+}
+app-root .buscador button span {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform var(--rapido) var(--ease);
+}
+app-root .buscador button:hover span {
+  transform: translate(2px, -2px);
+}
+app-root .hero-texto app-mapa {
+  display: block;
+  max-width: 100%;
+  margin-top: var(--s-5);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+app-root .hero-pie {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: var(--s-5) 0 0;
+  font-size: 12.5px;
+  color: var(--texto-3);
+}
+app-root .hero-pie span {
+  font-size: 16px;
+  color: var(--naranja);
+}
+
+/* Entrada del hero (una sola vez, sutil) */
+@keyframes yaesta-subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+app-root .hero-texto > * {
+  animation: yaesta-subir 0.6s var(--ease) both;
+}
+app-root .hero-texto > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+app-root .hero-texto > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+app-root .hero-texto > :nth-child(4) {
+  animation-delay: 0.18s;
+}
+app-root .hero-texto > :nth-child(n + 5) {
+  animation-delay: 0.24s;
+}
+app-root .hero-visual {
+  animation: yaesta-subir 0.8s var(--ease) 0.15s both;
+}
+
+/* Collage del hero */
+app-root .hero-visual {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  aspect-ratio: 5 / 4.4;
+}
+app-root .hero-foto {
+  position: absolute;
+  overflow: hidden;
+  background: var(--papel-2);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sombra-3);
+}
+app-root .hero-restaurante {
+  left: 0;
+  top: 0;
+  width: 60%;
+  height: 76%;
+}
+app-root .hero-belleza {
+  right: 0;
+  top: 14%;
+  width: 42%;
+  height: 62%;
+}
+app-root .hero-visual .hero-belleza > span {
+  top: auto;
+  bottom: 14px;
+  left: 22px;
+}
+app-root .hero-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, rgba(27, 26, 25, 0.35));
+  pointer-events: none;
+}
+app-root .hero-foto > span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 2;
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  color: var(--carbon);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Imágenes de atlas (sprite 4×2). Se conserva el recorte por contenedor. */
+app-root .foto {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background-color: var(--papel-2);
+  background-image: url('/images/negocios-atlas.png');
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+}
+app-root .f-0 {
+  background-position: 0 0;
+}
+app-root .f-1 {
+  background-position: 33.3333% 0;
+}
+app-root .f-2 {
+  background-position: 66.6667% 0;
+}
+app-root .f-3 {
+  background-position: 100% 0;
+}
+app-root .f-4 {
+  background-position: 0 100%;
+}
+app-root .f-5 {
+  background-position: 33.3333% 100%;
+}
+app-root .f-6 {
+  background-position: 66.6667% 100%;
+}
+app-root .f-7 {
+  background-position: 100% 100%;
+}
+app-root .hero-foto .foto {
+  width: 145%;
+  left: -22%;
+}
+
+app-root .reloj-hero {
+  position: absolute;
+  left: 52%;
+  top: 4%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 16%, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(27, 26, 25, 0.88);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--sombra-2);
+}
+app-root .reloj-hero svg {
+  display: block;
+  width: 58%;
+  height: 58%;
+  fill: none;
+  stroke: #f4a46c;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+app-root .ticket-hero {
+  position: absolute;
+  left: 6%;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 88%;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-left: 4px solid var(--naranja);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sombra-3), var(--brillo);
+  transition:
+    transform var(--medio) var(--ease),
+    box-shadow var(--medio) var(--ease);
+}
+app-root .hero-visual:hover .ticket-hero {
+  transform: translateY(-4px);
+}
+app-root .ticket-icono {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--naranja);
+}
+app-root .ticket-hero strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--carbon);
+}
+app-root .ticket-hero div > span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--texto-2);
+}
+app-root .ticket-check {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: auto;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ok-fondo);
+  color: var(--ok);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Encabezados de sección ---------- */
+app-root .encabezado-seccion {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+app-root .encabezado-seccion h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--carbon);
+}
+app-root .enlace {
+  padding: 8px 14px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--carbon);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background var(--rapido) var(--ease),
+    border-color var(--rapido) var(--ease),
+    color var(--rapido) var(--ease);
+}
+app-root .enlace:hover {
+  background: var(--superficie);
+  border-color: var(--naranja);
+  color: var(--naranja-fuerte);
+}
+
+/* ---------- Categorías ---------- */
+app-root .seccion-categorias {
+  padding: var(--s-6) 0 var(--s-5);
+}
+app-root .categorias {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--s-4);
+  padding-top: var(--s-5);
+}
+app-root .categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--carbon-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.25;
+}
+app-root .categoria-foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 124px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--linea);
+  background: var(--papel-2);
+  box-shadow: var(--sombra-1);
+  transition:
+    transform var(--medio) var(--ease),
+    box-shadow var(--medio) var(--ease),
+    outline-color var(--rapido) var(--ease);
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+app-root .categoria .foto {
+  transition: transform 0.6s var(--ease);
+}
+app-root .categoria:hover .categoria-foto {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-2);
+}
+app-root .categoria:hover .foto {
+  transform: translateY(-50%) scale(1.06);
+}
+app-root .categoria:active .categoria-foto {
+  transform: translateY(-1px) scale(0.98);
+}
+app-root .categoria.elegida .categoria-foto {
+  outline-color: var(--naranja);
+}
+app-root .categoria.elegida .categoria-nombre {
+  color: var(--naranja-fuerte);
+}
+app-root .categoria-check {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--naranja-fuerte);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px -2px rgba(176, 74, 20, 0.6);
+}
+app-root .categoria.elegida .categoria-check {
+  display: grid;
+}
+
+/* ---------- Catálogo ---------- */
+app-root .catalogo {
+  padding: var(--s-5) 0 0;
+  scroll-margin-top: calc(var(--alto-cabecera) + 12px);
+}
+app-root .encabezado-catalogo {
+  align-items: flex-end;
+}
+app-root .encabezado-catalogo .antetitulo {
+  margin-bottom: 8px;
+}
+app-root .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+app-root .filtros button {
+  padding: 9px 16px;
+  border: 1px solid var(--linea);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  color: var(--texto-2);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background var(--rapido) var(--ease),
+    border-color var(--rapido) var(--ease),
+    color var(--rapido) var(--ease),
+    transform var(--rapido) var(--ease);
+}
+app-root .filtros button:hover {
+  background: var(--superficie);
+  border-color: var(--linea-fuerte);
+  color: var(--carbon);
+}
+app-root .filtros button:active {
+  transform: scale(0.97);
+}
+app-root .filtros button.activo {
+  background: var(--carbon);
+  border-color: var(--carbon);
+  color: #fff;
+}
+app-root .cantidad {
+  margin: var(--s-4) 0 var(--s-3);
+  font-size: 12.5px;
+  color: var(--texto-3);
+}
+
+/* Tarjetas de local */
+app-root .locales {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+app-root .local {
+  position: relative;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sombra-1);
+  transition:
+    transform var(--medio) var(--ease),
+    box-shadow var(--medio) var(--ease),
+    border-color var(--medio) var(--ease);
+}
+app-root .local:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-3);
+  border-color: var(--linea-fuerte);
+}
+app-root .local-portada {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--papel-2);
+}
+app-root .local-portada .foto {
+  transition: transform 0.7s var(--ease);
+}
+app-root .local:hover .local-portada .foto {
+  transform: translateY(-50%) scale(1.05);
+}
+app-root .local-portada::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 38%, rgba(20, 19, 18, 0.78));
+  pointer-events: none;
+}
+app-root .tipo-local {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  color: var(--carbon);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+app-root .referencial {
+  position: absolute;
+  top: 48px;
+  left: 16px;
+  z-index: 2;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+app-root .local-portada .favorito {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  color: var(--naranja-fuerte);
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    transform var(--rapido) var(--ease),
+    background var(--rapido) var(--ease);
+}
+app-root .local-portada .favorito:hover {
+  transform: scale(1.1);
+  background: #fff;
+}
+app-root .local-portada .favorito:active {
+  transform: scale(0.92);
+}
+app-root .local-contenido {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  color: #fff;
+}
+app-root .local-contenido > div {
+  min-width: 0;
+}
+app-root .local h3 {
+  margin: 0 0 4px;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+app-root .local p {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+app-root .local p span {
+  color: #f4a46c;
+}
+app-root .local-contenido > a {
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--carbon);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition:
+    background var(--rapido) var(--ease),
+    color var(--rapido) var(--ease),
+    transform var(--rapido) var(--ease);
+}
+app-root .local-contenido > a:hover {
+  background: var(--naranja-fuerte);
+  color: #fff;
+}
+app-root .local-contenido > a:active {
+  transform: scale(0.96);
+}
+app-root .local-gestion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--linea);
+  background: var(--vidrio);
+}
+app-root .local-gestion a {
+  color: var(--naranja-fuerte);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--rapido) var(--ease);
+}
+app-root .local-gestion a:hover {
+  color: var(--carbon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Estados del catálogo */
+app-root .estado-catalogo {
+  grid-column: 1 / -1;
+  margin: var(--s-4) 0 0;
+  padding: var(--s-7) var(--s-5);
+  text-align: center;
+  background: var(--vidrio);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px dashed var(--linea-fuerte);
+  border-radius: var(--r-xl);
+  color: var(--texto-2);
+}
+app-root .locales .estado-catalogo {
+  margin-top: 0;
+}
+app-root .estado-catalogo h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--carbon);
+}
+app-root .estado-catalogo p {
+  max-width: 34rem;
+  margin: 0 auto var(--s-4);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--texto-2);
+}
+app-root .vacio-icono {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 38px;
+  color: var(--naranja);
+}
+
+/* ---------- Más de YAESTÁ ---------- */
+app-root .descubre-mas {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--s-5);
+  margin-top: var(--s-7);
+}
+app-root .alternativas-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-6);
+  background: var(--naranja-suave);
+  border: 1px solid var(--naranja-borde);
+  border-radius: var(--r-xl);
+  box-shadow: var(--brillo);
+}
+app-root .alternativas-banner svg {
+  width: 56px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--naranja);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+app-root .alternativas-banner h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--carbon);
+}
+app-root .alternativas-banner p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--texto-2);
+}
+app-root .alternativas-banner a {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 11px 18px;
+  border-radius: var(--r-pill);
+  background: var(--carbon);
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background var(--rapido) var(--ease),
+    transform var(--rapido) var(--ease);
+}
+app-root .alternativas-banner a:hover {
+  background: var(--naranja-fuerte);
+  transform: translateY(-1px);
+}
+app-root .plus-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-6);
+  background: var(--carbon);
+  border: 1px solid var(--carbon-3);
+  border-radius: var(--r-xl);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    transform var(--medio) var(--ease),
+    box-shadow var(--medio) var(--ease);
+}
+app-root .plus-banner::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40% -10% auto auto;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(closest-side, rgba(210, 96, 29, 0.5), transparent);
+  transition: transform 0.6s var(--ease);
+}
+app-root .plus-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-3);
+}
+app-root .plus-banner:hover::before {
+  transform: translate(-20px, 20px) scale(1.15);
+}
+app-root .plus-marca {
+  white-space: nowrap;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+app-root .plus-marca em {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  color: #f4a46c;
+}
+app-root .plus-banner > span:nth-child(2) {
+  padding-left: var(--s-4);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+app-root .plus-boton {
+  flex-shrink: 0;
+  padding: 11px 18px;
+  border-radius: var(--r-pill);
+  background: var(--naranja);
+  color: #fff;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background var(--rapido) var(--ease);
+}
+app-root .plus-banner:hover .plus-boton {
+  background: var(--naranja-hover);
+}
+
+/* ---------- Pie ---------- */
+app-root .inicio > footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-7);
+  padding: var(--s-5) 0 var(--s-6);
+  border-top: 1px solid var(--linea);
+  color: var(--texto-3);
+}
+app-root .inicio > footer p {
+  margin: 0;
+  font-size: 13px;
+}
+app-root .inicio > footer small {
+  font-size: 12px;
+}
+app-root .footer-marca {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  color: var(--carbon);
+}
+app-root .footer-marca span {
+  margin-left: 6px;
+  color: var(--naranja);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* Escritorio medio: se libera espacio en la cabecera */
+@media (max-width: 1500px) {
+  app-root .ubicacion {
+    display: none;
+  }
+}
+@media (max-width: 1300px) {
+  app-root .cabecera nav > a {
+    padding: 9px 13px;
+  }
+}
+
+/* Tablet horizontal: la navegación pasa a una segunda fila */
+@media (max-width: 1180px) {
+  app-root {
+    --alto-cabecera: 118px;
+  }
+  app-root .cabecera-interior {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-block: 12px;
+    min-height: 0;
+  }
+  app-root .cabecera-acciones {
+    margin-left: auto;
+  }
+  app-root .cabecera nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  app-root .cabecera nav::-webkit-scrollbar {
+    display: none;
+  }
+  app-root .cabecera nav > a {
+    flex: 0 0 auto;
+  }
+}
+
+/* Tablet vertical */
+@media (max-width: 960px) {
+  app-root .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+  }
+  app-root .hero-texto {
+    max-width: 640px;
+  }
+  app-root .hero-visual {
+    max-width: 520px;
+    margin-inline: 0;
+  }
+  app-root .locales {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  app-root .categorias {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--s-5);
+  }
+  app-root .categoria-foto {
+    max-width: 140px;
+  }
+  app-root .descubre-mas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Móvil grande */
+@media (max-width: 720px) {
+  /* El buscador se apila para no perder el filtro de distrito */
+  app-root .buscador {
+    flex-wrap: wrap;
+    border-radius: var(--r-xl);
+    padding: 8px;
+    gap: 6px;
+  }
+  app-root .campo-busqueda {
+    flex: 1 1 100%;
+    padding-left: 12px;
+  }
+  app-root .campo-distrito {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 0 0 12px;
+    border-left: 0;
+    border-top: 0;
+  }
+  app-root .campo-distrito select {
+    width: 100%;
+    max-width: none;
+  }
+  app-root .buscador button {
+    flex: 0 0 auto;
+  }
+  app-root .encabezado-catalogo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  app-root .filtros {
+    justify-content: flex-start;
+  }
+  app-root .alternativas-banner {
+    flex-wrap: wrap;
+    padding: var(--s-5);
+  }
+  app-root .alternativas-banner a {
+    margin-left: 72px;
+  }
+  app-root .plus-banner > span:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Móvil */
+@media (max-width: 640px) {
+  app-root .logo .lema {
+    display: none;
+  }
+  app-root {
+    --alto-cabecera: 112px;
+  }
+  app-root .cabecera-interior {
+    gap: 10px 8px;
+  }
+  app-root .logo {
+    gap: 8px;
+  }
+  app-root .logo svg {
+    width: 40px;
+    height: 29px;
+  }
+  app-root .logo > span {
+    font-size: 20px;
+  }
+  app-root .cabecera-acciones {
+    gap: 8px;
+  }
+  app-root .campana summary {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+  /* Categorías: carrusel horizontal con encaje */
+  app-root .categorias {
+    display: flex;
+    gap: var(--s-4);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: var(--s-5) var(--gutter) var(--s-2);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  app-root .categorias::-webkit-scrollbar {
+    display: none;
+  }
+  app-root .categoria {
+    flex: 0 0 88px;
+    scroll-snap-align: start;
+    font-size: 12px;
+  }
+  app-root .categoria-foto {
+    max-width: none;
+  }
+  app-root .locales {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  app-root .cuenta-nombre {
+    display: none;
+  }
+  app-root .cuenta summary {
+    padding-right: 10px;
+  }
+  app-root .cuenta-flecha {
+    display: none;
+  }
+  app-root .reloj-hero {
+    display: none;
+  }
+  app-root .ticket-hero {
+    left: 4%;
+    width: 92%;
+    padding: 14px;
+  }
+  app-root .ticket-check {
+    display: none;
+  }
+  app-root .plus-banner {
+    padding: var(--s-5);
+  }
+  app-root .alternativas-banner a {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  app-root .campana summary {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+  app-root .hero h1 {
+    font-size: 2.1rem;
+  }
+}
+
+/* Pantallas amplias */
+@media (min-width: 1600px) {
+  app-root {
+    --ancho: 1360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  app-root *,
+  app-root *::before,
+  app-root *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+app-root .ruta-activa:has(main.alta-negocio) { padding-top:0; }
